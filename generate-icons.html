@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Icon Generator for Focus Guard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        background: #f5f5f5;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+      }
+      .instructions {
+        background: #e3f2fd;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      canvas {
+        border: 2px solid #ddd;
+        margin: 10px;
+        border-radius: 8px;
+      }
+      .canvas-container {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .canvas-wrapper {
+        text-align: center;
+      }
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 5px;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      .note {
+        color: #666;
+        font-size: 14px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🛡️ Focus Guard Icon Generator</h1>
+
+      <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+          <li>
+            The icons will be automatically generated when you open this page
+          </li>
+          <li>Right-click on each icon below and select "Save image as..."</li>
+          <li>
+            Save them with these exact names in the <code>icons</code> folder:
+            <ul>
+              <li>icon16.png</li>
+              <li>icon48.png</li>
+              <li>icon128.png</li>
+            </ul>
+          </li>
+          <li>Reload your extension in Chrome after saving the icons</li>
+        </ol>
+      </div>
+
+      <div class="canvas-container">
+        <div class="canvas-wrapper">
+          <h3>16x16</h3>
+          <canvas id="canvas16" width="16" height="16"></canvas>
+          <br />
+          <button onclick="downloadIcon('canvas16', 'icon16.png')">
+            Download
+          </button>
+        </div>
+
+        <div class="canvas-wrapper">
+          <h3>48x48</h3>
+          <canvas id="canvas48" width="48" height="48"></canvas>
+          <br />
+          <button onclick="downloadIcon('canvas48', 'icon48.png')">
+            Download
+          </button>
+        </div>
+
+        <div class="canvas-wrapper">
+          <h3>128x128</h3>
+          <canvas id="canvas128" width="128" height="128"></canvas>
+          <br />
+          <button onclick="downloadIcon('canvas128', 'icon128.png')">
+            Download
+          </button>
+        </div>
+      </div>
+
+      <p class="note">
+        <strong>Note:</strong> These icons use a shield design with a gradient
+        background. The icons are generated as PNG files with transparency.
+      </p>
+    </div>
+
+    <script>
+      // Function to draw icon at specific size
+      function drawIcon(canvasId, size) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+
+        // Clear canvas
+        ctx.clearRect(0, 0, size, size);
+
+        // Create gradient
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, "#667eea");
+        gradient.addColorStop(1, "#764ba2");
+
+        // Draw circle background
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // Scale factors for drawing elements
+        const scale = size / 128;
+
+        // Draw shield
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        const centerX = size / 2;
+        const shieldTop = 20 * scale;
+        const shieldWidth = 19 * scale;
+        const shieldHeight = 58 * scale;
+
+        ctx.moveTo(centerX, shieldTop);
+        ctx.lineTo(centerX - shieldWidth, shieldTop + 7 * scale);
+        ctx.lineTo(centerX - shieldWidth, shieldTop + 30 * scale);
+        ctx.quadraticCurveTo(
+          centerX - shieldWidth,
+          shieldTop + 50 * scale,
+          centerX,
+          shieldTop + 65 * scale
+        );
+        ctx.quadraticCurveTo(
+          centerX + shieldWidth,
+          shieldTop + 50 * scale,
+          centerX + shieldWidth,
+          shieldTop + 30 * scale
+        );
+        ctx.lineTo(centerX + shieldWidth, shieldTop + 7 * scale);
+        ctx.closePath();
+        ctx.fill();
+
+        // Draw checkmark
+        ctx.strokeStyle = "#667eea";
+        ctx.lineWidth = 4 * scale;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        ctx.beginPath();
+        ctx.moveTo(centerX - 9 * scale, shieldTop + 33 * scale);
+        ctx.lineTo(centerX - 4 * scale, shieldTop + 40 * scale);
+        ctx.lineTo(centerX + 9 * scale, shieldTop + 23 * scale);
+        ctx.stroke();
+      }
+
+      // Download function
+      function downloadIcon(canvasId, filename) {
+        const canvas = document.getElementById(canvasId);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+
+      // Generate all icons on page load
+      window.onload = function () {
+        drawIcon("canvas16", 16);
+        drawIcon("canvas48", 48);
+        drawIcon("canvas128", 128);
+      };
+    </script>
+  </body>
+</html>

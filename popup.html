@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Guard - Whitelist Manager</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🛡️ Focus Guard</h1>
+        <p class="subtitle">Manage Your Whitelist</p>
+      </header>
+
+      <div class="add-domain-section">
+        <input
+          type="text"
+          id="domainInput"
+          placeholder="Enter domain (e.g., github.com)"
+          autocomplete="off"
+        />
+        <button id="addButton">+ Add Domain</button>
+      </div>
+
+      <div id="message" class="message hidden"></div>
+
+      <div class="whitelist-section">
+        <h2>Whitelisted Domains</h2>
+        <div id="whitelistContainer" class="whitelist-container">
+          <div class="loading">Loading...</div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <p class="info-text">
+          💡 Only whitelisted domains can be accessed. All other sites will be
+          blocked.
+        </p>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
